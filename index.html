@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yashaganningizni hisoblash — Yosh & Kunlar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: linear-gradient(135deg,#0f172a 0%, #0ea5a4 50%, #60a5fa 100%);
+      --card:#0b1220cc;
+      --glass: rgba(255,255,255,0.06);
+      --accent:#7c3aed;
+      --muted: rgba(255,255,255,0.75);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    body{
+      background: var(--bg1);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      padding:24px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .wrap{width:100%;max-width:980px}
+
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#34d399,#3b82f6);display:flex;align-items:center;justify-content:center;font-weight:800;color:#042029
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:rgba(230,238,248,0.9);opacity:0.95}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));backdrop-filter: blur(6px);border-radius:14px;padding:18px;margin-top:12px;box-shadow:0 6px 30px rgba(2,6,23,0.5)}
+
+    .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    input[type=date]{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);font-weight:600}
+    .btn{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#06b6d4);color:white;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.08)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:18px}
+    .stat{background:var(--card);padding:16px;border-radius:12px;position:relative;overflow:hidden}
+    .stat h3{margin:0;font-size:14px;color:rgba(255,255,255,0.9)}
+    .stat .num{font-size:24px;font-weight:800;margin-top:6px}
+    .muted{font-size:13px;color:rgba(255,255,255,0.7);margin-top:6px}
+
+    .pulse{position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 40% 30%, rgba(124,58,237,0.18), transparent 40%);filter:blur(18px);transform:scale(1);animation:pulse 3s infinite}
+    @keyframes pulse{0%{transform:scale(0.9);opacity:0.9}50%{transform:scale(1.05);opacity:0.6}100%{transform:scale(0.9);opacity:0.9}}
+
+    .small{font-size:12px;color:rgba(255,255,255,0.7)}
+
+    footer{margin-top:14px;color:rgba(255,255,255,0.7);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+
+    /* subtle floating animation for cards */
+    .stat{transform:translateY(0);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+    .stat:hover{transform:translateY(-6px)}
+
+    /* responsive */
+    @media (max-width:520px){.controls{flex-direction:column;align-items:stretch}header{flex-direction:column;align-items:flex-start} }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Y+</div>
+      <div>
+        <h1>Yosh va qancha kun yashagansiz — hisoblash</h1>
+        <p class="lead">Tug‘ilgan sanani kiriting — sayt sizga yil, oy, hafta, kun, soat, minut va soniya bo‘yicha aniq natija beradi.</p>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="controls">
+        <input type="date" id="birthdate" />
+        <button class="btn" id="calc">Hisoblash</button>
+        <button class="btn ghost" id="nowBtn">Hozirgi sanani qo‘llash</button>
+        <button class="btn ghost" id="reset">Tozalash</button>
+      </div>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="stat">
+          <div class="pulse"></div>
+          <h3>Yillar</h3>
+          <div class="num" id="years">—</div>
+          <div class="muted">To‘liq yillar</div>
+        </div>
+
+        <div class="stat">
+          <h3>Oylar</h3>
+          <div class="num" id="months">—</div>
+          <div class="muted">To‘liq oylar</div>
+        </div>
+
+        <div class="stat">
+          <h3>Haftalar</h3>
+          <div class="num" id="weeks">—</div>
+          <div class="muted">To‘liq haftalar</div>
+        </div>
+
+        <div class="stat">
+          <h3>Kunlar</h3>
+          <div class="num" id="days">—</div>
+          <div class="muted">Jami kunlar</div>
+        </div>
+
+        <div class="stat">
+          <h3>Soatlar</h3>
+          <div class="num" id="hours">—</div>
+          <div class="muted">Jami soatlar</div>
+        </div>
+
+        <div class="stat">
+          <h3>Minutlar</h3>
+          <div class="num" id="minutes">—</div>
+          <div class="muted">Jami minutlar</div>
+        </div>
+
+        <div class="stat">
+          <h3>Soniyalar (jonli)</h3>
+          <div class="num" id="seconds">—</div>
+          <div class="muted">Jonli yangilanadi</div>
+        </div>
+
+        <div class="stat">
+          <h3>To‘liq tavsif</h3>
+          <div class="num small" id="fullText">—</div>
+          <div class="muted">Yil/oy/kun/soat/minut/soniya</div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="small">Timezone: tizim vaqti (sizning brauzeringizga mos)</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn ghost" id="copyBtn">Natijani nusxalash</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Utility: zero pad
+    const zp = n => String(n).padStart(2,'0');
+
+    // DOM
+    const birthInput = document.getElementById('birthdate');
+    const calcBtn = document.getElementById('calc');
+    const nowBtn = document.getElementById('nowBtn');
+    const resetBtn = document.getElementById('reset');
+    const copyBtn = document.getElementById('copyBtn');
+
+    const yearsEl = document.getElementById('years');
+    const monthsEl = document.getElementById('months');
+    const weeksEl = document.getElementById('weeks');
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const fullTextEl = document.getElementById('fullText');
+
+    let liveTimer = null;
+    let currentBirth = null;
+
+    // Kalkulyatsiya — aniqlik bilan yil/oy/kun hisoblash
+    function calcAll(birth) {
+      const now = new Date();
+      if (!(birth instanceof Date) || isNaN(birth)) return null;
+
+      // Farq millisekundda
+      const diffMs = now - birth;
+      if (diffMs < 0) return null; // kelajak
+
+      // Jami soniyalar, minutlar, soatlar, kunlar
+      const totalSeconds = Math.floor(diffMs/1000);
+      const totalMinutes = Math.floor(totalSeconds/60);
+      const totalHours = Math.floor(totalMinutes/60);
+      const totalDays = Math.floor(totalHours/24);
+      const totalWeeks = Math.floor(totalDays/7);
+
+      // Yillar va oylarni aniq hisoblash
+      let y = now.getFullYear() - birth.getFullYear();
+      let m = now.getMonth() - birth.getMonth();
+      let d = now.getDate() - birth.getDate();
+      if (d < 0) {
+        // o‘tgan oyning kunlarini olish
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0); // o'tgan oy oxiri
+        d += prevMonth.getDate();
+        m -= 1;
+      }
+      if (m < 0) {
+        m += 12; y -= 1;
+      }
+
+      return {
+        years: y,
+        months: y*12 + m,
+        weeks: totalWeeks,
+        days: totalDays,
+        hours: totalHours,
+        minutes: totalMinutes,
+        seconds: totalSeconds,
+        parts: {y,m,d},
+        fullText: `${y} yil, ${m} oy, ${d} kun, ${Math.floor((totalHours%24))} soat, ${Math.floor(totalMinutes%60)} minut, ${Math.floor(totalSeconds%60)} soniya`
+      };
+    }
+
+    function updateUI(result) {
+      if (!result) {
+        yearsEl.textContent = '—'; monthsEl.textContent='—'; weeksEl.textContent='—'; daysEl.textContent='—'; hoursEl.textContent='—'; minutesEl.textContent='—'; secondsEl.textContent='—'; fullTextEl.textContent='—';
+        return;
+      }
+      yearsEl.textContent = result.years;
+      monthsEl.textContent = result.months;
+      weeksEl.textContent = result.weeks;
+      daysEl.textContent = result.days;
+      hoursEl.textContent = result.hours.toLocaleString();
+      minutesEl.textContent = result.minutes.toLocaleString();
+      secondsEl.textContent = result.seconds.toLocaleString();
+      fullTextEl.textContent = result.fullText;
+    }
+
+    function startLive(birth) {
+      stopLive();
+      currentBirth = birth;
+      // update immediately
+      const r = calcAll(birth);
+      if (!r) { updateUI(null); return; }
+      updateUI(r);
+      // then tick every 1s to update seconds
+      liveTimer = setInterval(()=>{
+        const res = calcAll(birth);
+        if (!res) { stopLive(); updateUI(null); return; }
+        updateUI(res);
+      },1000);
+    }
+    function stopLive(){ if (liveTimer) { clearInterval(liveTimer); liveTimer=null; } }
+
+    // Events
+    calcBtn.addEventListener('click', ()=>{
+      const val = birthInput.value;
+      if (!val) { alert('Iltimos, tug\'ilgan sanani kiriting'); return; }
+      const b = new Date(val + 'T00:00:00');
+      if (isNaN(b)) { alert('Sana noto\'g\'ri'); return; }
+      if (b > new Date()) { alert('Siz kelajak sanasini kiritdingiz'); return; }
+      startLive(b);
+    });
+
+    nowBtn.addEventListener('click', ()=>{
+      const today = new Date();
+      // browser-local format YYYY-MM-DD
+      const y = today.getFullYear(); const m = String(today.getMonth()+1).padStart(2,'0'); const d=String(today.getDate()).padStart(2,'0');
+      birthInput.value = `${y}-${m}-${d}`;
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      birthInput.value = '';
+      stopLive(); updateUI(null);
+    });
+
+    copyBtn.addEventListener('click', async ()=>{
+      if (!currentBirth) { alert('Avvalo sanani kiriting va Hisoblash tugmasini bosing'); return; }
+      const txt = `Siz yashagansiz: ${fullTextEl.textContent} (jami kun: ${daysEl.textContent})`;
+      try{
+        await navigator.clipboard.writeText(txt);
+        alert('Natija nusxalandi');
+      }catch(e){ alert('Clipboardga nusxalash muvaffaqiyatsiz'); }
+    });
+
+    // Agar foydalanuvchi Enter bosib hisoblash xohasa
+    birthInput.addEventListener('keydown',(e)=>{ if (e.key==='Enter') calcBtn.click(); });
+
+    // Page load: agar inputga oldin qiymat bo'lsa uni qayta hisoblash
+    window.addEventListener('load', ()=>{
+      if (birthInput.value) calcBtn.click();
+    });
+
+  </script>
+</body>
+</html>
